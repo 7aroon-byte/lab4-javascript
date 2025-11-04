@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery DOM Operations</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        .myStyle {
+            background-color: coral;
+            padding: 16px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="myElement">Original Text</div>
+    <div id="myDIV">
+        <p>I am a myDIV.</p>
+    </div>
+    <button id="myButton">Click me</button>
+
+    <script>
+        // Wait for document to be fully loaded
+        $(document).ready(function() {
+            // **a** - jQuery equivalent: Change text content
+            $("#myElement").text("Modified Text");
+
+            // **b** - jQuery equivalent: Add CSS class
+            $("#myDIV").addClass("myStyle");
+
+            // **c** - jQuery equivalent: Add click event listener
+            $("#myButton").click(function() {
+                alert("Button clicked!");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Collection</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Book Collection Details</h1>
+    <div id="output"></div>
+
+    <script>
+        $(document).ready(function() {
+            // JSON data embedded directly to avoid CORS issues
+            const data = {
+                "books": [
+                    {
+                        "title": "The Great Gatsby",
+                        "author": "F. Scott Fitzgerald",
+                        "publicationYear": 1925,
+                        "genres": ["Fiction", "Classics"]
+                    },
+                    {
+                        "title": "To Kill a Mockingbird",
+                        "author": "Harper Lee",
+                        "publicationYear": 1960,
+                        "genres": ["Fiction", "Coming-of-Age"]
+                    }
+                ]
+            };
+            
+            const books = data.books;
+            
+            // (a) Display title of the first book
+            console.log("Title of first book: " + books[0].title);
+            $('#output').append('<p><strong>Title of first book:</strong> ' + books[0].title + '</p>');
+            
+            // (b) Display author of the second book
+            console.log("Author of second book: " + books[1].author);
+            $('#output').append('<p><strong>Author of second book:</strong> ' + books[1].author + '</p>');
+            
+            // (c) Display genres of all books
+            console.log("Genres of all books:");
+            $('#output').append('<p><strong>Genres of all books:</strong></p>');
+            
+            books.forEach(function(book, index) {
+                console.log("Book " + (index + 1) + ": " + book.genres.join(", "));
+                $('#output').append('<p>Book ' + (index + 1) + ': ' + book.genres.join(", ") + '</p>');
+            });
+        });
+    </script>
+</body>
+</html>
